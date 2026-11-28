@@ -48,3 +48,8 @@ Three screenshots ship in `screenshots/`: the board itself (headline figures, th
 ## Reading the board honestly
 
 An implied value is this model's claim about what a launch would be worth if the protocol priced like its token-bearing peers. It is not a prediction that a token will be issued, and "records no token" is a statement about the snapshot's record, not about the future. Farm plans are generic per-category playbooks with estimated costs, not financial advice.
+
+## Build notes
+
+- The entry runs on Node 22 with the standard library only; there is nothing to install.
+- The model is deterministic: the same snapshot always produces the same board, byte for byte, and the dashboard re-runs the pricing function in the page so every figure can be checked against `lib/model.ts`.
