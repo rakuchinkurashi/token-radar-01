@@ -1,3 +1,9 @@
+// Token Launch Radar — dashboard renderer.
+// This script is the page's only logic: it reads window.RADAR once, keeps the
+// view state in the location hash, and rebuilds the DOM on every hash change.
+// It also re-runs the pricing model in the page (impliedOf) so a reader can
+// verify each board figure against the same arithmetic lib/model.ts used.
+//
 // Token Launch Radar: the dashboard page. Reads window.RADAR (data.js, written by main.ts beside
 // dashboard/) and renders the ranked board, a filterable and sortable table, a per-protocol detail
 // view with the model's own arithmetic, a live-token comparison tab, and the method with the peer
@@ -240,6 +246,8 @@
     );
   }
 
+  // Detail view: one protocol's price broken into its five factors, with the
+  // page-side recomputation beside the board's figure, and its full farm plan.
   function detailView(slug) {
     var r = bySlug[slug];
     if (!r) return boardView(readState());
