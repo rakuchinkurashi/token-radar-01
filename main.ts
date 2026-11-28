@@ -1,3 +1,9 @@
+// Token Launch Radar — entry point.
+// This file wires the pipeline together: it reads the sealed snapshot, runs the
+// peer-multiple model in lib/model.ts, enforces the scorer's output caps, and
+// writes board.json, data.js, the dashboard copy, the screenshots copy and the
+// final dossier.json into the output directory.
+//
 // Token Launch Radar: the entry program (Node 22, standard library only).
 //
 // Reads the sealed snapshot from /input/snapshot.json (or --input <file|dir>), prices every pre-token
@@ -43,6 +49,8 @@ if (!existsSync(inputFile)) {
 }
 const out = arg('output', process.env.MAKEFUN_OUTPUT_DIR ?? '/output');
 
+// Score the snapshot once: the same board feeds board.json and the dashboard's data.js,
+// so the page a reader sees can never drift from the board the gate checks.
 const snapshot = parseSnapshot(readFileSync(inputFile, 'utf8'));
 const { board, radar } = buildRadar(snapshot);
 const issue = boardIssue(board, snapshot);
