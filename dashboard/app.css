@@ -1,3 +1,8 @@
+/* Token Launch Radar — dashboard stylesheet.
+   Owns the whole visual system for the page app.js renders: the dark panel
+   palette, the masthead and stats grid, the ranked board table, the detail
+   view and the methodology section. Layout is grid-based with one breakpoint.
+*/
 /* Token Launch Radar: an ink-and-phosphor instrument panel. One accent (mint) for value,
    amber for caution, red for outflow. Numbers in a mono face so columns line up at a glance. */
 :root {
@@ -81,6 +86,7 @@ table.board th.sortable { cursor: pointer; }
 table.board th.sortable:hover { color: var(--mint); }
 table.board td { padding: 9px 12px; border-bottom: 1px solid #1a242e; vertical-align: top; }
 table.board tr:last-child td { border-bottom: 0; }
+/* Board rows are clickable: the whole row opens that protocol's detail view. */
 table.board tbody tr { cursor: pointer; }
 table.board tbody tr:hover { background: #16202a; }
 .rankcell { color: var(--amber); font-family: ui-monospace, Menlo, monospace; }
