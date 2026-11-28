@@ -1,3 +1,9 @@
+// Token Launch Radar — valuation model.
+// Everything in this file is a pure function of the snapshot: the peer table,
+// the three adjustments (momentum, reach, track record), the farm-plan
+// generator and the board gate check. No I/O happens here; main.ts owns the
+// filesystem, which keeps the model re-runnable from the dashboard verbatim.
+//
 // Token Launch Radar: the valuation model.
 //
 // One sealed DefiLlama snapshot in, one ranked board of pre-token protocols out. The board covers
@@ -322,7 +328,11 @@ export function isRankable(p: SnapshotProtocol): boolean {
     && !EXCHANGE_HEAD.test(p.name);
 }
 
-/** The protocols the board ranks, strongest first, with ranks 1..n. */
+/**
+ * The protocols the board ranks, strongest first, with ranks 1..n.
+ * Ranking rule: implied value descending, with the slug as a deterministic
+ * tie-break, so two runs over the same snapshot order the board identically.
+ */
 export function buildBoard(snapshot: Snapshot, model: ModelConstants = MODEL): BoardRow[] {
   const peers = peerTable(snapshot, model);
   const onWatchlist = new Set(snapshot.watchlist);
